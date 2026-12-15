@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Mon cycle</title>
+<meta name="theme-color" content="#f6f4d2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mon cycle">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="phone">
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ JOUR ============ -->
+  <main class="scroll screen on" id="s-today">
+    <svg class="blob" style="top:-30px;right:-40px;width:190px" viewBox="0 0 200 200" aria-hidden="true"><path fill="#d4e09b" opacity=".7" d="M48,-58C60,-45,66,-27,70,-8C74,12,75,34,64,49C53,63,31,71,9,73C-13,75,-35,72,-51,59C-67,46,-77,23,-76,1C-75,-21,-63,-42,-47,-55C-31,-68,-15,-73,2,-76C20,-79,36,-71,48,-58Z" transform="translate(100 100)"/></svg>
+    <div class="daynav">
+      <button class="arrow" id="dPrev" aria-label="Jour précédent">‹</button>
+      <button class="backtoday" id="dToday" hidden>Revenir à aujourd'hui</button>
+      <button class="arrow" id="dNext" aria-label="Jour suivant">›</button>
+    </div>
+    <div class="dayhead">
+      <div class="daynum" id="dNum"></div>
+      <div class="daytxt"><b id="dWeek"></b><span id="dMonth"></span></div>
+      <div class="toggles">
+        <div class="tg">
+          <button class="tgb" id="heart" aria-label="Rapport sexuel" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path class="fillme" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+          </button>
+          <span class="tgl">rapport</span>
+        </div>
+        <div class="tg">
+          <button class="tgb ovu" id="ovu" aria-label="Test d'ovulation positif" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><rect x="8.5" y="1.8" width="7" height="20.4" rx="2.5"/><rect x="10.3" y="8" width="3.4" height="8.5" rx="1"/><path d="M10.8 10.6h2.4M10.8 13.9h2.4" stroke-width="1.6"/><circle class="fillme" cx="12" cy="19.2" r="1"/></svg>
+          </button>
+          <span class="tgl">ovu +</span>
+        </div>
+      </div>
+    </div>
+    <div class="pills" id="dPills"></div>
+
+    <section class="card">
+      <h2>Symptômes</h2>
+      <p class="hint">Touche un symptôme pour le noter.</p>
+      <div class="grid" id="symGrid"></div>
+    </section>
+    <section class="card"><h2>Humeurs</h2><div class="tags" id="moodTags"></div></section>
+    <section class="card"><h2>Glaire</h2><div class="seg" id="glaire"></div></section>
+    <section class="card">
+      <h2>Température</h2>
+      <div class="temp" id="tempBox">
+        <button class="round" id="tminus" aria-label="Moins 0,1 degré">−</button>
+        <button class="tval" id="tval" aria-label="Garder cette température"><span id="tv">36,4</span><small> °C</small></button>
+        <button class="round" id="tplus" aria-label="Plus 0,1 degré">+</button>
+      </div>
+      <div class="tstate" id="tstate"></div>
+    </section>
+    <section class="card">
+      <h2>Note du jour</h2>
+      <textarea id="dayNote" placeholder="Ce que tu veux garder en tête…"></textarea>
+      <div class="saved" id="saved">✓ Enregistré sur ton téléphone</div>
+    </section>
+  </main>
+
+  <!-- ============ CALENDRIER ============ -->
+  <main class="scroll screen" id="s-cal">
+    <svg class="blob" style="top:40px;left:-60px;width:200px" viewBox="0 0 200 200" aria-hidden="true"><path fill="#cbdfbd" opacity=".6" d="M41,-49C54,-39,66,-26,70,-10C74,6,70,25,59,39C48,53,30,62,10,67C-10,72,-32,72,-48,61C-64,50,-74,28,-74,6C-74,-16,-64,-38,-49,-49C-34,-60,-17,-60,-1,-59C15,-58,29,-59,41,-49Z" transform="translate(100 100)"/></svg>
+    <div class="monthbar">
+      <button class="arrow" id="prevM" aria-label="Mois précédent">‹</button>
+      <h1 id="mName"></h1>
+      <button class="arrow" id="nextM" aria-label="Mois suivant">›</button>
+    </div>
+    <div class="cal" id="cal"></div>
+    <div class="legend">
+      <span><i style="background:var(--salmon)"></i>Règles</span>
+      <span><i style="border:2px dashed var(--salmon)"></i>Règles prévues</span>
+      <span><i style="background:var(--sage)"></i>Fenêtre fertile estimée</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#6b2c25" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>Rapport</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b2c25" stroke-width="2.4" aria-hidden="true"><rect x="8.5" y="1.8" width="7" height="20.4" rx="2.5"/><path d="M10.8 10.6h2.4M10.8 13.9h2.4"/></svg>Test ovu +</span>
+      <span><i style="border-radius:50%;background:var(--anis)"></i>Humeur</span>
+    </div>
+    <section class="card" id="predCard"></section>
+  </main>
+
+  <!-- ============ HUMEURS ============ -->
+  <main class="scroll screen" id="s-mood">
+    <h1 class="title">Humeurs</h1>
+    <div class="picker" id="moodPick"></div>
+    <div id="moodBody"></div>
+  </main>
+
+  <!-- ============ BILAN ============ -->
+  <main class="scroll screen" id="s-stats">
+    <svg class="blob" style="top:-40px;right:-50px;width:200px" viewBox="0 0 200 200" aria-hidden="true"><path fill="#f19c79" opacity=".35" d="M48,-58C60,-45,66,-27,70,-8C74,12,75,34,64,49C53,63,31,71,9,73C-13,75,-35,72,-51,59C-67,46,-77,23,-76,1C-75,-21,-63,-42,-47,-55C-31,-68,-15,-73,2,-76C20,-79,36,-71,48,-58Z" transform="translate(100 100)"/></svg>
+    <h1 class="title">Bilan</h1>
+    <div class="picker" id="statPick"></div>
+    <div id="statBody"></div>
+    <section class="card">
+      <h2>Mes données</h2>
+      <div id="backupWarn"></div>
+      <div class="btnrow">
+        <button class="btn2" id="bExport">Exporter (CSV)</button>
+        <button class="btn2" id="bBackup">Sauvegarder tout</button>
+        <button class="btn2" id="bRestore">Restaurer</button>
+        <button class="btn2" id="bImport">Importer l'historique</button>
+      </div>
+      <p class="disc" id="dataInfo"></p>
+      <input type="file" id="fImport" accept=".csv,text/csv" multiple hidden>
+      <input type="file" id="fRestore" accept=".json,application/json" hidden>
+    </section>
+  </main>
+
+  <!-- Panneau symptôme -->
+  <div class="veil" id="veil"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div class="grab"></div>
+    <h3 id="shTitle"></h3>
+    <div class="lvtxt" id="shLv"></div>
+    <div class="gauge" id="gauge"></div>
+    <textarea id="shNote" placeholder="Une note sur ce symptôme ? (facultatif)"></textarea>
+    <button class="ok" id="shOk">OK</button>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab on" data-s="s-today"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>Jour</button>
+    <button class="tab" data-s="s-cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendrier</button>
+    <button class="tab" data-s="s-mood"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10 6 10.5 3 12 3s2 3 0 6.5M14.5 12c3.5-2 6.5-1.5 6.5 0s-3 2-6.5 0M12 14.5c2 3.5 1.5 6.5 0 6.5s-2-3 0-6.5M9.5 12C6 14 3 13.5 3 12s3-2 6.5 0"/></svg>Humeurs</button>
+    <button class="tab" data-s="s-stats"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></svg>Bilan</button>
+  </nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
